@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Theme tokens from the design canvas ("Theme tokens" note). Every colour, radius and font comes from here,
+ * so a rebrand is one edit. Two design names clash with shadcn's: the design's --muted (a text colour) is
+ * --muted-foreground here, and its --accent (amber) is --highlight.
+ */
+:root {
+  --brand: #3730a3;
+  --brand-fg: #ffffff;
+  --brand-soft: #eef2ff;
+  --link: #3730a3;
+  --link-hover: #1e1b4b;
+  --heading: #0f172a;
+  --text: #0f172a;
+  --text-2: #334155;
+  --muted-foreground: #475569;
+  --border: #e2e8f0;
+  --input-border: #cbd5e1;
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --chip: #f1f5f9;
+  --success: #0f766e;
+  --success-soft: #ccfbf1;
+  --danger: #b91c1c;
+  --highlight: #f59e0b;
+  --star: #b45309;
+  --cta-bg: #1e1b4b;
+  --cta-text: #c7d2fe;
+  --footer-bg: #0f172a;
+  --footer-text: #cbd5e1;
+  --footer-heading: #ffffff;
+  --footer-border: #1e293b;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --overlay: rgba(15, 23, 42, 0.5);
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  /* shadcn/ui variables, mapped onto the tokens above. */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--bg);
+  --card-foreground: var(--text);
+  --popover: var(--bg);
+  --popover-foreground: var(--text);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-fg);
+  --secondary: var(--chip);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface);
+  --accent: var(--brand-soft);
+  --accent-foreground: var(--brand);
+  --destructive: var(--danger);
+  --input: var(--input-border);
+  --ring: var(--brand);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), var(--font-inter), sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand: var(--brand);
+  --color-brand-fg: var(--brand-fg);
+  --color-brand-soft: var(--brand-soft);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-heading: var(--heading);
+  --color-text-2: var(--text-2);
+  --color-surface: var(--surface);
+  --color-chip: var(--chip);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-highlight: var(--highlight);
+  --color-cta-bg: var(--cta-bg);
+  --color-cta-text: var(--cta-text);
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-text: var(--footer-text);
+  --color-footer-heading: var(--footer-heading);
+  --color-footer-border: var(--footer-border);
+  --color-overlay: var(--overlay);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: calc(var(--radius-lg) + 6px);
+  --shadow-card: var(--shadow);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading text-heading tracking-[-0.01em];
+  }
+  a {
+    @apply text-link;
+  }
+  a:hover {
+    @apply text-link-hover underline;
+  }
+}
